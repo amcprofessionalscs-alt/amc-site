@@ -1,4 +1,4 @@
-/* AMC lead tracking (GA4 G-5QX8WHKMVQ).
+/* AMC lead tracking (GA4 G-Z3NZ3FJR1E).
    - Keeps the first UTM tags a visitor arrived with (e.g. utm_campaign=gbp_profile)
      for the whole visit, so a lead can be traced back to the Google Business Profile.
    - Passes those tags on to Calendly, so bookings show where the person came from.
