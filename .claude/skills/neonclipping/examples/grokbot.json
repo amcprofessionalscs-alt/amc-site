@@ -1,0 +1,39 @@
+{
+  "workdir": "/tmp/neonclipping/grokbot",
+  "source": "/tmp/neonclipping/grokbot/src/source.mp4",
+  "srt": "/tmp/neonclipping/grokbot/src/subs.srt",
+  "source_size": [1280, 720],
+  "screen_y": [75, 675],
+  "cam_crop": [10, 543, 167],
+  "hide_cam_in_panel": true,
+  "fixes": {
+    "steals and clip dares": "Stills & Clips Desk",
+    "Grok bot": "GrokBot",
+    "my home": "Home Robots",
+    "um, ": ""
+  },
+  "blur": [
+    {"x": 10, "y": 75, "w": 1270, "h": 600, "start": 0, "end": 15},
+    {"x": 0, "y": 75, "w": 390, "h": 600, "start": 39, "end": 50},
+    {"x": 890, "y": 75, "w": 390, "h": 600, "start": 39, "end": 50}
+  ],
+  "brand": {
+    "handle": "@Monte_Motivated",
+    "cta": "Comment BOTS and I'll send you my setup.",
+    "sub": "FOLLOW FOR DAILY AI SYSTEMS"
+  },
+  "clips": {
+    "main": {
+      "title": ["6:35 AM.", "I'm adding AI bots", "to my team."],
+      "ranges": [[1.5,8.6],[15.8,22.0],[28.9,38.75],[44.95,46.15],[47.55,49.0],[58.3,65.55],[73.6,75.15],[79.1,105.5],[119.95,121.25]],
+      "focus": [[0,640,375,1],[15.8,520,330,1.12],[28.9,640,375,1],[32.5,880,280,1.4],[38.0,880,280,1.4],[44.95,640,450,1.1],[58.3,640,400,1],[59.3,420,480,1.35],[64.5,420,480,1.35],[73.6,300,260,1.5],[79.1,640,380,1.08],[92.6,640,375,1],[103.5,640,375,1.12],[119.95,640,375,1]],
+      "badges": [[45.0,"PROSPECTING BOT ADDED"],[73.7,"CLIP BOT ADDED"]]
+    },
+    "hook": {
+      "title": ["This AI bot finds", "your ideal customers."],
+      "ranges": [[28.9,38.75],[44.95,46.15],[47.55,49.0],[92.6,105.5],[119.95,121.25]],
+      "focus": [[0,640,375,1],[32.5,880,280,1.4],[38.0,880,280,1.4],[44.95,640,450,1.1],[92.6,640,375,1],[103.5,640,375,1.12],[119.95,640,375,1]],
+      "badges": [[45.0,"PROSPECTING BOT ADDED"]]
+    }
+  }
+}
