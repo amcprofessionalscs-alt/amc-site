@@ -38,7 +38,7 @@ h3 { font: 600 1.15rem/1.3 "Barlow Condensed", "Arial Narrow", sans-serif; text-
 .sub { max-width: 60ch; color: var(--soft); font-size: 1.15rem; margin: 0; }
 .row { display:flex; flex-wrap:wrap; gap: 1rem 1.5rem; align-items:center; margin-top: 2rem; }
 .btn { display:inline-block; background: linear-gradient(180deg,#f6f7f9 0%,#cfd2d7 48%,#aeb2b9 100%); color:#111214; text-decoration:none; border:0; cursor:pointer; font: 700 1.05rem/1 "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: 0.06em; padding: 1em 1.4em; border-radius: 4px; }
-.btn:hover { background:#ff5a1f; }
+.btn:hover { filter: brightness(1.06); }
 .prose p { max-width: 66ch; }
 .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.7rem; max-width: 66ch; }
 .list li { padding-left: 1.4rem; position: relative; }
@@ -100,7 +100,7 @@ footer { max-width: 72rem; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 2.5rem
 <label>Email<input name="email" type="email" autocomplete="email" required></label>
 <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
 <label>Service needed<select name="service" required><option value="">Choose one</option><option>Construction / final clean</option><option>Commercial cleaning</option><option>Floor scrubbing</option><option>Other / multiple</option></select></label>
-<label>Market<select name="market" required><option value="">Choose one</option><option>Phoenix, AZ</option><option>Milwaukee, WI</option><option>Chicago, IL</option><option>Other</option></select></label>
+<label>Market<select name="market" required><option value="">Choose one</option><option>Milwaukee, WI</option><option>Elsewhere in Southeast Wisconsin</option><option>Phoenix, AZ</option><option>Chicago, IL</option><option>Other</option></select></label>
 <label>Walk / turnover date<input name="walk_date" type="date"></label>
 <label>Square footage<input name="square_feet" type="number" min="0" step="100" inputmode="numeric" placeholder="e.g. 4500"></label>
 <label>How did you hear about us?<select name="heard_from"><option value="">Choose one</option><option>Google search or Maps</option><option>Referral</option><option>BuildingConnected or PlanHub</option><option>Social media</option><option>Other</option></select></label>
