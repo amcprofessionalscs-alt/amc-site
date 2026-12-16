@@ -133,3 +133,17 @@ export async function saveGoalAction(fd: FormData) {
   revalidatePath("/dashboard");
   redirect("/dashboard");
 }
+
+export async function saveSettingsAction(fd: FormData) {
+  const get = (k: string) => num(fd, k);
+  const v = {
+    accountSize: get("accountSize"), maxRiskPerTrade: get("maxRiskPerTrade"), maxDailyLoss: get("maxDailyLoss"),
+    maxTradesPerDay: get("maxTradesPerDay"), weeklyGoalMin: get("weeklyGoalMin"), weeklyGoalMax: get("weeklyGoalMax"),
+  };
+  const bad = Object.values(v).some((x) => x == null || x < 0) || v.weeklyGoalMax! < v.weeklyGoalMin! || !Number.isInteger(v.maxTradesPerDay);
+  if (bad) redirect("/settings?error=Every%20field%20needs%20a%20number%20%E2%89%A5%200%20(trades%20per%20day%20a%20whole%20number%2C%20goal%20max%20%E2%89%A5%20min).");
+  const data = v as Record<keyof typeof v, number>;
+  await prisma.setting.upsert({ where: { id: 1 }, update: data, create: { id: 1, ...data } });
+  revalidatePath("/", "layout");
+  redirect("/settings?saved=1");
+}

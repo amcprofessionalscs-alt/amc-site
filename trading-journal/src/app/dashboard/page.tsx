@@ -85,6 +85,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         <BreakdownTable title="By ticker" rows={groupBy(trades, (t) => t.symbol)} />
         <BreakdownTable title="By time of day" rows={groupBy(trades, timeOfDay, ["First 30 min", "Rest of day", "No time entered"])} />
         <BreakdownTable title="By day of week (opened)" rows={groupBy(trades, (t) => weekday(t.openDate), WEEKDAY_ORDER)} />
+        <BreakdownTable title="Overnight holds vs intraday" rows={groupBy(trades, (t) => (t.overnight ? "Overnight holds" : "Intraday"), ["Intraday", "Overnight holds"])} />
         <BreakdownTable title="Rules followed vs broken" rows={groupBy(trades, rulesLabel, ["Followed rules", "Broke rules", "Not marked"])} />
       </div>
     </div>

@@ -48,3 +48,11 @@ Breakdowns: setup, ticker, time of day, day of week, rules followed vs broken. S
 "(no setup)" / "No time entered" / "Not marked" until you journal trades. The weekly goal bar (Mon–Sun, default
 $20–$40) is editable on the dashboard. "First 30 min" = time in 09:30–09:59, so type times in market time.
 Daily P/L and the weekly goal count a trade on the day it **closed**; day-of-week uses the day it **opened**.
+
+## Step 3 — Guardrails (`/settings`)
+
+Set account size (default $400), max risk per trade ($20), max daily loss ($40), max trades per day (3) and the weekly
+goal. A banner on every page warns when **today's** net realized loss or trade count reaches a limit (amber at 75% of the
+loss limit / one trade left, red at the limit), when a trade lost more than its planned risk, and when a position is
+carried from a prior day. A limit of 0 turns that rule off. Check: add two manual trades today that lose $30 and $10 —
+the banner goes red. The dashboard has an **Overnight holds vs intraday** table so overnight P/L is reported separately.
