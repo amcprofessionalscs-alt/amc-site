@@ -122,3 +122,14 @@ export async function deleteTradeAction(fd: FormData) {
   revalidatePath("/trades");
   redirect("/trades");
 }
+
+export async function saveGoalAction(fd: FormData) {
+  const min = num(fd, "weeklyGoalMin");
+  const max = num(fd, "weeklyGoalMax");
+  if (min == null || max == null || min < 0 || max < min) redirect("/dashboard?goalError=1");
+  await prisma.setting.upsert({
+    where: { id: 1 }, update: { weeklyGoalMin: min!, weeklyGoalMax: max! }, create: { id: 1, weeklyGoalMin: min!, weeklyGoalMax: max! },
+  });
+  revalidatePath("/dashboard");
+  redirect("/dashboard");
+}

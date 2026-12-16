@@ -39,3 +39,12 @@ Your data lives in `prisma/journal.db` and `data/screenshots/` (both git-ignored
 - A sell/close with no open position in the file (you bought before the export's start date) is ignored with a warning.
 - I could not test against a real export (none provided) — the sample mirrors the documented column layout. If your
   file imports with warnings or odd numbers, send me a redacted copy.
+
+## Step 2 — Dashboard (`/dashboard`)
+
+Check with the sample loaded (7 closed trades): total **+$80.16**, win rate **57.1%** (4W/3L), avg win **$48.82**,
+avg loss **$38.37**, profit factor **1.70**, expectancy **+$11.45**. Equity curve starts at your account size ($400).
+Breakdowns: setup, ticker, time of day, day of week, rules followed vs broken. Setup / time-of-day / rules show
+"(no setup)" / "No time entered" / "Not marked" until you journal trades. The weekly goal bar (Mon–Sun, default
+$20–$40) is editable on the dashboard. "First 30 min" = time in 09:30–09:59, so type times in market time.
+Daily P/L and the weekly goal count a trade on the day it **closed**; day-of-week uses the day it **opened**.
