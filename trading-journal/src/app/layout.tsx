@@ -18,7 +18,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/dashboard" className="text-zinc-300 hover:text-white">Dashboard</Link>
             <Link href="/trades" className="text-zinc-300 hover:text-white">Trades</Link>
             <Link href="/trades/new" className="text-zinc-300 hover:text-white">Add trade</Link>
+            <Link href="/review" className="text-zinc-300 hover:text-white">Daily review</Link>
+            <Link href="/weekly" className="text-zinc-300 hover:text-white">Weekly</Link>
             <Link href="/import" className="text-zinc-300 hover:text-white">Import</Link>
+            <Link href="/export" className="text-zinc-300 hover:text-white">Export</Link>
             <Link href="/settings" className="text-zinc-300 hover:text-white">Settings</Link>
           </nav>
         </header>

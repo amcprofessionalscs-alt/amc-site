@@ -147,3 +147,13 @@ export async function saveSettingsAction(fd: FormData) {
   revalidatePath("/", "layout");
   redirect("/settings?saved=1");
 }
+
+export async function saveReviewAction(fd: FormData) {
+  const date = str(fd, "date");
+  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) redirect("/review");
+  const lesson = (str(fd, "lesson") ?? "").slice(0, 2000);
+  await prisma.dailyReview.upsert({ where: { date: date! }, update: { lesson }, create: { date: date!, lesson } });
+  revalidatePath("/review");
+  revalidatePath("/weekly");
+  redirect(`/review?date=${date}&saved=1`);
+}

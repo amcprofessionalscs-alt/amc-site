@@ -56,3 +56,15 @@ goal. A banner on every page warns when **today's** net realized loss or trade c
 loss limit / one trade left, red at the limit), when a trade lost more than its planned risk, and when a position is
 carried from a prior day. A limit of 0 turns that rule off. Check: add two manual trades today that lose $30 and $10 —
 the banner goes red. The dashboard has an **Overnight holds vs intraday** table so overnight P/L is reported separately.
+
+## Step 4 — Reviews and export
+
+- **Daily review** (`/review`, any date): that day's trades, P/L, rules broken, past-stop trades, and one lesson (saved per day).
+- **Weekly report** (`/weekly`, Mon–Sun): best/worst setup, best/worst ticker, **cost of breaking rules** (dollars lost on
+  trades marked "didn't follow rules"; it also shows the net, and warns when closed trades are unmarked so you know it may be
+  understated), plus the week's lessons. Setups only count trades where you picked a setup.
+- **Export** (`/export`): CSV of trades (all fields), raw fills, and daily reviews. Text cells starting with `=`, `+`, `-`, `@`
+  get a leading `'` so spreadsheets can't run them as formulas.
+
+Check with the sample: mark QQQ "didn't follow rules" and SPY 600C "followed", then `/weekly?week=2026-12-07` shows
+rule-break cost -$35.04, best ticker SPY +$124.80. `/review?date=2026-12-07` shows day P/L -$0.16 (SPY +$34.88, QQQ -$35.04).

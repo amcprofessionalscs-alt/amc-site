@@ -101,7 +101,7 @@ export function dailyPnl(ts: StatTrade[]): Map<string, { pnl: number; trades: nu
   return m;
 }
 
-const addDays = (iso: string, n: number) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+export const addDays = (iso: string, n: number) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
 
 /** Monday of the week containing `iso`. */
 export function weekStart(iso: string): string {
