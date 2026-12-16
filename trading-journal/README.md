@@ -1,0 +1,41 @@
+# Trading Journal
+
+Private, local-only journal for options/stock day trades (TheStrat fields included). Next.js + TypeScript +
+Tailwind + SQLite (Prisma). No accounts, no paid services, no broker connection — it only reads files you give it.
+
+## Run it
+
+```bash
+cd trading-journal
+npm install        # also generates the Prisma client
+npm run dev        # creates the SQLite DB on first run, serves http://127.0.0.1:3100
+npm test           # round-trip grouping + P/L math
+```
+
+Your data lives in `prisma/journal.db` and `data/screenshots/` (both git-ignored). The server only listens on
+127.0.0.1, so nothing on your network can reach it.
+
+## Step 1 — what to check
+
+1. Open http://127.0.0.1:3100/import → **Load sample data**. Expect: 17 new fills, 8 trades (1 open), ignored `CDIV`/`ACH` rows.
+2. Load it again → 0 new fills, 17 already imported (re-importing is safe).
+3. **Trade log** should show (sample is fictional):
+   - `SPY 12/07 600C` — bought 3, sold 2 + 1 → one trade, **+$34.88**, fees $0.12
+   - `NVDA 12/11 180C` twice on 12/10 → two separate trades, **-$50.04** and **+$59.96**
+   - `SPY 12/11 598P` bought 12/9, sold 12/10 → tagged **overnight**
+   - `AMD 12/11 140C` expired worthless → **-$30.02**
+   - `TSLA` 2+1 shares scaled in → one trade, **+$10.50**; the later `TSLA` buy shows **open**
+   - `QQQ`, `AMD`, one `NVDA` show a red **past stop** badge (loss bigger than the $20 default max risk)
+4. Click a trade → add setup, times, rules, emotion, notes, screenshot → save. Re-import the sample: your journal fields stay.
+5. **Add trade** → enter one by hand; P/L and the past-stop flag are computed on save.
+
+## Robinhood export notes
+
+- Supported: the *Account activity* CSV (Account → Statements & history → Reports). Columns used: Activity Date,
+  Instrument, Description, Trans Code, Quantity, Price, Amount. Other rows (ACH, dividends, interest…) are ignored.
+- The export has **dates only, no times**. Same-day order comes from file order (newest first). Time in/out and hold
+  time are entered by hand on each trade.
+- Fees are derived as the gap between `price × qty` and the `Amount` Robinhood charged.
+- A sell/close with no open position in the file (you bought before the export's start date) is ignored with a warning.
+- I could not test against a real export (none provided) — the sample mirrors the documented column layout. If your
+  file imports with warnings or odd numbers, send me a redacted copy.

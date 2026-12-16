@@ -1,0 +1,107 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// One raw execution line from a broker export. Source of truth for regrouping.
+model Fill {
+  id          String      @id @default(cuid())
+  key         String      @unique // hash of the row, makes re-importing a file safe
+  date        String // YYYY-MM-DD (Robinhood exports dates only, no times)
+  seq         Int // chronological order within its file (tie-break for same-day fills)
+  code        String // BTO / STC / STO / BTC / Buy / Sell / OEXP ...
+  description String
+  instrument  String // stock | call | put
+  symbol      String
+  expiry      String?
+  strike      Float?
+  side        String // buy | sell
+  qty         Float
+  price       Float
+  amount      Float // signed cash, net of fees (buys negative)
+  fee         Float       @default(0)
+  opens       Boolean // true for BTO / STO / stock Buy
+  special     String? // expired | assigned | exercised
+  tradeFills  TradeFill[]
+}
+
+// A round trip: from flat to flat, including scale-ins and scale-outs.
+model Trade {
+  id         String  @id @default(cuid())
+  source     String // csv | manual
+  openKey    String? @unique // stable identity for csv trades (survives regrouping)
+  symbol     String
+  instrument String // stock | call | put
+  expiry     String?
+  strike     Float?
+  direction  String  @default("long") // long | short
+  status     String  @default("closed") // open | closed
+  openDate   String
+  openTime   String? // HH:MM, entered by hand (not in Robinhood CSVs)
+  closeDate  String?
+  closeTime  String?
+  qty        Float
+  entryPrice Float
+  exitPrice  Float?
+  fees       Float   @default(0)
+  pnl        Float? // net of fees
+  pnlPct     Float? // pnl / entry gross value
+  overnight  Boolean @default(false)
+
+  // TheStrat
+  setup          String?
+  entryTimeframe String? // 1m | 5m
+  contDaily      String? // up | down | mixed
+  cont4h         String?
+  cont1h         String?
+  triggerLevel   Float?
+  stopLevel      Float?
+  targetLevel    Float?
+
+  // Risk + psychology
+  plannedRisk   Float? // $ you meant to risk; falls back to the max-risk setting
+  followedRules Boolean?
+  emotion       String? // calm | FOMO | revenge | hope
+  notes         String?
+  screenshot    String? // file name inside data/screenshots
+
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  fills     TradeFill[]
+
+  @@index([openDate])
+}
+
+model TradeFill {
+  id      String @id @default(cuid())
+  tradeId String
+  fillId  String
+  role    String // entry | exit
+  qty     Float // part of the fill that belongs to this trade
+  trade   Trade  @relation(fields: [tradeId], references: [id], onDelete: Cascade)
+  fill    Fill   @relation(fields: [fillId], references: [id], onDelete: Cascade)
+
+  @@index([tradeId])
+}
+
+// Single row (id = 1). Guardrail + goal settings; the settings page comes in step 3.
+model Setting {
+  id              Int   @id @default(1)
+  accountSize     Float @default(400)
+  maxRiskPerTrade Float @default(20)
+  maxDailyLoss    Float @default(40)
+  maxTradesPerDay Int   @default(3)
+  weeklyGoalMin   Float @default(20)
+  weeklyGoalMax   Float @default(40)
+}
+
+// Daily review (page comes in step 4).
+model DailyReview {
+  date      String   @id // YYYY-MM-DD
+  lesson    String   @default("")
+  updatedAt DateTime @updatedAt
+}
