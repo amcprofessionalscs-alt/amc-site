@@ -1,0 +1,15 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+.env.local
+AGENTS.md
+
+# .env only holds the local SQLite path (no secrets), so it is committed
+!.env
+
+# PRIVATE trading data — never commit
+prisma/*.db
+prisma/*.db-journal
+data/*
+!data/.gitkeep
