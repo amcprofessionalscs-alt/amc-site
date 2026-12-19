@@ -38,6 +38,13 @@ if (-not (Have "git") -or -not (Have "node")) {
     throw "Git or Node.js was just installed but this window can't see it yet. Close PowerShell, open a new one, and paste the setup line again."
 }
 
+# A running journal keeps Prisma's engine file open, which makes the update fail with EPERM.
+$running = Get-CimInstance Win32_Process -Filter "Name = 'node.exe'" -ErrorAction SilentlyContinue |
+    Where-Object { $_.CommandLine -like "*TradingJournal*" }
+if ($running) {
+    throw "The journal is still running. Close the black 'Start Journal' window, then paste the setup line again."
+}
+
 Write-Host "`n== 3/5 Downloading the journal ==" -ForegroundColor Cyan
 if (Test-Path (Join-Path $Root ".git")) {
     git -C $Root fetch origin $Branch
