@@ -68,3 +68,14 @@ the banner goes red. The dashboard has an **Overnight holds vs intraday** table 
 
 Check with the sample: mark QQQ "didn't follow rules" and SPY 600C "followed", then `/weekly?week=2026-12-07` shows
 rule-break cost -$35.04, best ticker SPY +$124.80. `/review?date=2026-12-07` shows day P/L -$0.16 (SPY +$34.88, QQQ -$35.04).
+
+## Fresh Windows laptop
+
+Open PowerShell (normal, not admin) and paste:
+
+```powershell
+irm https://raw.githubusercontent.com/amcprofessionalscs-alt/amc-site/claude/kind-shannon-9azukv/trading-journal/windows/setup.ps1 | iex
+```
+
+It installs Git and Node.js (via winget), downloads the journal to `%USERPROFILE%\TradingJournal`, runs `npm install`, and puts
+**Start Journal** and **Backup Journal** icons on the Desktop. Re-running it updates the app and leaves your data alone.
