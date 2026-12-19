@@ -21,6 +21,11 @@ describe("field parsing", () => {
     });
     expect(parseOptionDescription("Tesla")).toBeNull();
   });
+  it("reads expiration rows as they appear in real exports", () => {
+    expect(parseOptionDescription("Option Expiration for SPY 3/17/2026 Call $682.00")).toEqual({
+      symbol: "SPY", expiry: "2026-03-17", instrument: "call", strike: 682,
+    });
+  });
 });
 
 describe("parseRobinhoodCsv on the sample file", () => {
@@ -50,5 +55,20 @@ describe("parseRobinhoodCsv on the sample file", () => {
   });
   it("rejects files that are not Robinhood activity exports", () => {
     expect(parseRobinhoodCsv("a,b\n1,2").warnings[0]).toMatch(/doesn't look like/);
+  });
+});
+
+describe("real-export row shapes", () => {
+  const csv = [
+    '"Activity Date","Process Date","Settle Date","Instrument","Description","Trans Code","Quantity","Price","Amount"',
+    '"3/17/2026","3/17/2026","3/18/2026","SPY","Option Expiration for SPY 3/17/2026 Call $682.00","OEXP","3S","",""',
+    '"3/17/2026","3/17/2026","3/18/2026","SPY","SPY 3/17/2026 Call $682.00","BTO","3","$0.03","($9.12)"',
+    '"9/22/2026","9/22/2026","9/22/2026","","External debit card transfer - withdrawal fee","DCF","","","($1.00)"',
+  ].join("\n");
+  it("matches an expiration to its option and ignores transfers", () => {
+    const r = parseRobinhoodCsv(csv);
+    expect(r.skipped).toEqual({ DCF: 1 });
+    expect(r.fills.map((f) => f.symbol)).toEqual(["SPY", "SPY"]);
+    expect(r.fills.find((f) => f.special)).toMatchObject({ expiry: "2026-03-17", strike: 682, instrument: "call" });
   });
 });

@@ -53,7 +53,9 @@ export function parseDate(raw: string): string | null {
 
 /** "SPY 12/7/2026 Call $600.00" */
 export function parseOptionDescription(desc: string) {
-  const m = /^(.+?)\s+(\d{1,2}\/\d{1,2}\/\d{4})\s+(Call|Put)\s+\$?([\d,]+(?:\.\d+)?)/i.exec(desc.trim());
+  // Expirations/assignments read "Option Expiration for SPY 3/17/2026 Call $682.00".
+  const clean = desc.trim().replace(/^Option\s+(?:Expiration|Assignment|Exercise)\s+for\s+/i, "");
+  const m = /^(.+?)\s+(\d{1,2}\/\d{1,2}\/\d{4})\s+(Call|Put)\s+\$?([\d,]+(?:\.\d+)?)/i.exec(clean);
   if (!m) return null;
   return {
     symbol: m[1].trim().toUpperCase(),
