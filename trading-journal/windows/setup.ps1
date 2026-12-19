@@ -26,11 +26,11 @@ if (-not (Have "winget")) {
 }
 Refresh-Path
 if (-not (Have "git")) {
-    winget install --id Git.Git -e --accept-package-agreements --accept-source-agreements
+    winget install --id Git.Git -e --source winget --accept-package-agreements --accept-source-agreements
     Check "Installing Git"
 }
 if (-not (Have "node")) {
-    winget install --id OpenJS.NodeJS.LTS -e --accept-package-agreements --accept-source-agreements
+    winget install --id OpenJS.NodeJS.LTS -e --source winget --accept-package-agreements --accept-source-agreements
     Check "Installing Node.js"
 }
 Refresh-Path
